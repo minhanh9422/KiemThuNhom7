@@ -159,7 +159,7 @@ document.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         const productId = productCard.getAttribute("data-id");
-        const targetUrl = `/product-detail.html?id=${productId}`;
+        const targetUrl = `./product-detail.html?id=${productId}`;
         
         if (window.location.pathname.includes("product-detail")) {
             window.history.pushState(null, "", targetUrl);
