@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Trang Quản Lý Nội Bộ TLU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/css/login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-tlu">tlu<span class="logo-dot">.</span></div>
+                <h1 class="login-title">TRANG QUẢN LÝ NỘI BỘ</h1>
+                <p class="login-subtitle">Đăng nhập vào hệ thống dành cho quản trị viên</p>
+            </div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Tên tài khoản / Email</label>
+                    <input type="text" id="username" placeholder="Nhập tài khoản admin...">
+                    <span class="error-message">Tên tài khoản không được để trống</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Mật khẩu</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Nhập mật khẩu...">
+                        <button type="button" id="toggle-password" class="btn-toggle-eye">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message">Mật khẩu không được để trống</span>
+                </div>
+
+                <div class="form-actions">
+                    <label class="remember-me">
+                        <input type="checkbox"> Ghi nhớ đăng nhập
+                    </label>
+                    <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn-login">ĐĂNG NHẬP <i class="fas fa-sign-in-alt"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            // 1. Kiểm tra tài khoản
+            if (usernameInput.value.trim() === '') {
+                usernameInput.closest('.form-group').classList.add('invalid');
+                isValid = false;
+            } else {
+                usernameInput.closest('.form-group').classList.remove('invalid');
+            }
+
+            // 2. Kiểm tra mật khẩu
+            if (passwordInput.value.trim() === '') {
+                passwordInput.closest('.form-group').classList.add('invalid');
+                isValid = false;
+            } else {
+                passwordInput.closest('.form-group').classList.remove('invalid');
+            }
+
+            // Nếu thông tin hợp lệ -> Chuyển hướng vào trang quản lý chính index.html
+            if (isValid) {
+                // Bạn có thể đổi điều kiện kiểm tra tài khoản mật khẩu cố định ở đây nếu cần thiết
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Xóa trạng thái invalid khi người dùng bắt đầu gõ lại dữ liệu
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('input', function() {
+                const formGroup = this.closest('.form-group');
+                if (formGroup.classList.contains('invalid') && this.value.trim() !== '') {
+                    formGroup.classList.remove('invalid');
+                }
+            });
+        });
+
+        // Logic ẩn/hiện mật khẩu (nút con mắt)
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.className = 'far fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                icon.className = 'far fa-eye';
+            }
+        });
+    </script>
+</body>
+</html>
