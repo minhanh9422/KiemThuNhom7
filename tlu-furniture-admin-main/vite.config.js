@@ -1,16 +1,40 @@
 import { defineConfig } from 'vite';
 import injectHTML from 'vite-plugin-html-inject';
 import { resolve } from 'path';
+import fs from 'fs';
+
+function copyImagesPlugin() {
+  return {
+    name: 'copy-src-images',
+    closeBundle() {
+      const srcDir = resolve(__dirname, 'src/images');
+      const destDir = resolve(__dirname, 'dist/images');
+      if (fs.existsSync(srcDir)) {
+        fs.cpSync(srcDir, destDir, { recursive: true });
+      }
+    }
+  };
+}
 
 export default defineConfig({
   base: '/KiemThuNhom7/',
   plugins: [
     injectHTML(),
+    copyImagesPlugin(),
     {
-      name: 'fix-github-pages-links',
+      name: 'fix-github-pages-paths',
       transformIndexHtml(html) {
-        // Tự động thêm /KiemThuNhom7/ vào tất cả các link href="/..."
-        return html.replace(/href="\/([^"/]+\.html)/g, 'href="/KiemThuNhom7/$1');
+        let fixed = html.replace(/href="\/([^"/]+\.html)/g, 'href="/KiemThuNhom7/$1');
+        fixed = fixed.replace(/(\.\/|\/)src\/images\//g, '/KiemThuNhom7/images/');
+        return fixed;
+      }
+    },
+    {
+      name: 'fix-js-image-paths',
+      transform(code, id) {
+        if (id.endsWith('.js')) {
+          return code.replace(/(\.\/|\/)src\/images\//g, '/KiemThuNhom7/images/');
+        }
       }
     }
   ],
