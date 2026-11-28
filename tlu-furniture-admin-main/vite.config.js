@@ -3,12 +3,13 @@ import injectHTML from 'vite-plugin-html-inject';
 import { resolve } from 'path';
 import fs from 'fs';
 
+// Copy toàn bộ thư mục src/images vào dist/src/images để giữ nguyên cấu trúc đường dẫn
 function copyImagesPlugin() {
   return {
     name: 'copy-src-images',
     closeBundle() {
       const srcDir = resolve(__dirname, 'src/images');
-      const destDir = resolve(__dirname, 'dist/images');
+      const destDir = resolve(__dirname, 'dist/src/images');
       if (fs.existsSync(srcDir)) {
         fs.cpSync(srcDir, destDir, { recursive: true });
       }
@@ -24,16 +25,20 @@ export default defineConfig({
     {
       name: 'fix-github-pages-paths',
       transformIndexHtml(html) {
+        // Sửa link chuyển trang và ảnh trong HTML
         let fixed = html.replace(/href="\/([^"/]+\.html)/g, 'href="/KiemThuNhom7/$1');
-        fixed = fixed.replace(/(\.\/|\/)src\/images\//g, '/KiemThuNhom7/images/');
+        fixed = fixed.replace(/src="\.\/src\/images\//g, 'src="/KiemThuNhom7/src/images/');
+        fixed = fixed.replace(/src="\/src\/images\//g, 'src="/KiemThuNhom7/src/images/');
         return fixed;
       }
     },
     {
       name: 'fix-js-image-paths',
       transform(code, id) {
-        if (id.endsWith('.js')) {
-          return code.replace(/(\.\/|\/)src\/images\//g, '/KiemThuNhom7/images/');
+        // Sửa đường dẫn ảnh trong data.js và detail.js
+        if (id.includes('data.js') || id.includes('detail.js')) {
+          return code.replace(/(["'])\/src\/images\//g, '$1/KiemThuNhom7/src/images/')
+                     .replace(/(["'])\.\/src\/images\//g, '$1/KiemThuNhom7/src/images/');
         }
       }
     }
