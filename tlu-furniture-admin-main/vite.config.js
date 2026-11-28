@@ -4,7 +4,16 @@ import { resolve } from 'path';
 
 export default defineConfig({
   base: '/KiemThuNhom7/',
-  plugins: [injectHTML()],
+  plugins: [
+    injectHTML(),
+    {
+      name: 'fix-github-pages-links',
+      transformIndexHtml(html) {
+        // Tự động thêm /KiemThuNhom7/ vào tất cả các link href="/..."
+        return html.replace(/href="\/([^"/]+\.html)/g, 'href="/KiemThuNhom7/$1');
+      }
+    }
+  ],
   build: {
     rollupOptions: {
       input: {
@@ -24,6 +33,7 @@ export default defineConfig({
         checkout: resolve(__dirname, 'checkout.html'),
         profile: resolve(__dirname, 'profile.html'),
         addresses: resolve(__dirname, 'addresses.html'),
+        admin: resolve(__dirname, 'admin.html'),
       },
     },
   },
