@@ -3,6 +3,7 @@ import injectHTML from 'vite-plugin-html-inject';
 import { resolve } from 'path';
 
 export default defineConfig({
+  base: '/KiemThuNhom7/',
   plugins: [injectHTML()],
   build: {
     rollupOptions: {
