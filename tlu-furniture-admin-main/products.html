@@ -74,5 +74,17 @@
     <load src="./src/includes/footer.html" />
 
     <script type="module" src="./src/js/detail.js"></script>
+        <script>
+        document.addEventListener('click', function (e) {
+            const card = e.target.closest('.product-card');
+            if (card) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                const productId = card.getAttribute('data-id') || '';
+                const query = productId ? '?id=' + encodeURIComponent(productId) : '';
+                window.location.href = './product-detail.html' + query;
+            }
+        }, true);
+    </script>
 </body>
 </html>
